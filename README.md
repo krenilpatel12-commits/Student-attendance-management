@@ -24,7 +24,7 @@ Use the following credentials to explore the application:
 
 ### 🎓 Student Login
 - **ID:** `std_1`  
-- **Password:** `linus@123`
+- **Password:** `123456`
 
 ⚠️ *These demo accounts are provided only for testing purposes.*
 
