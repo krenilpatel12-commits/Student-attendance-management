@@ -5,9 +5,7 @@ const router = express.Router();
 const admin = require("../model/admin");
 const student = require("../model/student");
 
-const data = admin.find().then(() => {
-  console.log("found sucessfully");
-});
+
 
 router.get("/", async (req, res) => {
   if (mongoose.connection.readyState == 1) {
@@ -29,12 +27,12 @@ router.post("/", async (req, res) => {
     if (req.body.user == "Student") {
       const student_pass = await student.findOne({ id: req.body.id });
 
-      console.log("STUDENT DATA:", student_pass);
+console.log("STUDENT DATA:", student_pass);
 
-      if (
-        student_pass != null &&
-        (await student_pass.comparepassword(req.body.password))
-      ) {
+if (
+  student_pass != null &&
+  (await student_pass.comparepassword(req.body.password))
+) {
         console.log("STUDENT LOGIN SUCCESS");
 
         const token_data = { user: req.body.user, id: req.body.id };
@@ -52,13 +50,15 @@ router.post("/", async (req, res) => {
     } else {
       const student_data = await admin.findOne({});
 
-      console.log("DB DATA:", student_data);
+console.log("DB DATA:", student_data);
+console.log("Entered ID:", req.body.id);
+console.log("Entered Password:", req.body.password);
 
-      if (
-        student_data &&
-        student_data.teacher_id == req.body.id &&
-        student_data.teacher_password == req.body.password
-      ) {
+if (
+  student_data &&
+  student_data.teacher_id == req.body.id &&
+  student_data.teacher_password == req.body.password
+) {
         console.log("TEACHER LOGIN SUCCESS");
 
         const token_data = { user: "teacher", id: req.body.id };

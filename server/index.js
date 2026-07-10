@@ -8,19 +8,21 @@ const StudentRouter = require("./routes/student");
 const TeacherRouter = require("./routes/Teacher");
 const AddStudentRouter = require("./routes/AddStudent");
 const cors = require("cors");
-const admin = require("./model/admin");
-const student = require("./model/student");
-require('dotenv').config()
+
+require("dotenv").config();
+
 mongoose
   .connect(process.env.MONGODB)
   .then(() => {
-    console.log("connected to monogo");
+    console.log("✅ Connected to MongoDB");
   })
   .catch((err) => {
-    console.error("error occured in monogo connection", err);
+    console.error("❌ MongoDB connection error:", err);
   });
+
 app.use(cors());
 app.use(express.json());
+
 app.use("/", LoginRouter);
 app.use("/Student", authenticate, StudentRouter);
 app.use("/Teacher", authenticate, authorization, TeacherRouter);
@@ -29,5 +31,5 @@ app.use("/AddStudent", authenticate, AddStudentRouter);
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
 });

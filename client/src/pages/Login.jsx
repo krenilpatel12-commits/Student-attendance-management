@@ -38,29 +38,40 @@ const Login = () => {
     console.log(JSON.stringify({ hello: "hello" }));
 console.log("API URL:", import.meta.env.VITE_API_URL);
 
-    fetch(import.meta.env.VITE_API_URL, {
-      method: "POST",
-      headers: {
-        "content-Type": "application/json",
-      },
-      body: JSON.stringify({ id: id, password: password, user: user }),
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Invalid Credential");
-        } else {
-          return response.json();
-        }
-      })
-      .then((permision) => {
-        localStorage.setItem("token", permision.token);
-        navigate(`/${user}`, { state: { id } });
-      })
-      .catch((err) => {
-        window.alert(
-          `error from server :${err} restart the or start the server`
-        );
-      });
+   fetch(import.meta.env.VITE_API_URL, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    id,
+    password,
+    user,
+  }),
+})
+.then(async (response) => {
+    const data = await response.json();
+
+    console.log("STATUS:", response.status);
+    console.log("SERVER RESPONSE:", data);
+
+    if (!response.ok) {
+        throw new Error(data.message || "Login failed");
+    }
+
+    return data;
+})
+.then((permission) => {
+    console.log("LOGIN SUCCESS:", permission);
+
+    localStorage.setItem("token", permission.token);
+    navigate(`/${user}`, { state: { id } });
+})
+.catch((err) => {
+    console.error(err);
+    alert(err.message);
+});
+
   };
 
   return (
