@@ -62,6 +62,14 @@ const AddStudent = () => {
           placeholder="enter name of the student"
           required
         />
+        <label htmlFor="">Student ID</label>
+        <input
+            name="id"
+            type="text"
+            className="border-1 border-gray-600 rounded-xl w-fit p-2"
+            placeholder="Enter Student ID"
+            required
+          />
         <label htmlFor="">Email</label>
         <input
           name="email"

@@ -8,9 +8,9 @@ const studentschema = new mongoose.Schema({
   phone_no: String,
   password: String,
   attandance: {
-  type: Object,
-  default: {},
-},
+    type: Object,
+    default: {},
+  },
 });
 
 studentschema.pre("save", async function (next) {
